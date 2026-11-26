@@ -16,7 +16,8 @@ public extension Color {
     private static let DSFR_COLOR_NAME = "text/active/blue-france"
 
     static let dsfrAccentColor = Color(DSFR_COLOR_NAME, bundle: Bundle.module)
-    
+
+    @MainActor
     static func setUIKitAccentColor() {
         #if os(iOS)
             UIView.appearance().tintColor = UIColor(named: Color.DSFR_COLOR_NAME, in: Bundle.module, compatibleWith: .current)
