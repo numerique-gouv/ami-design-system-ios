@@ -126,23 +126,24 @@ public enum DsfrFont {
 
 private struct DsfrFontModifier: ViewModifier {
     let dsfrFont: DsfrFont
-    
+    let lineSpacing: CGFloat?
+
     public func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
                 .font(dsfrFont.font)
 //                .lineHeight(.exact(points: dsfrFont.lineHeight))
-                .lineSpacing(dsfrFont.lineSpacing)
+                .lineSpacing(lineSpacing ?? dsfrFont.lineSpacing)
         } else {
             content
                 .font(dsfrFont.font)
-                .lineSpacing(dsfrFont.lineSpacing)
+                .lineSpacing(lineSpacing ?? dsfrFont.lineSpacing)
         }
     }
 }
 
 public extension View {
-    func dsfrFont(_ dsfrFont: DsfrFont) -> some View {
-        modifier(DsfrFontModifier(dsfrFont: dsfrFont))
+    func dsfrFont(_ dsfrFont: DsfrFont, lineSpacing: CGFloat? = nil) -> some View {
+        modifier(DsfrFontModifier(dsfrFont: dsfrFont, lineSpacing: lineSpacing))
     }
 }
